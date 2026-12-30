@@ -5,8 +5,7 @@ This repository contains an automated remote sensing and raster processing workf
 ## Key Visualizations
 
 ### Forest Park Late-Summer Vegetation Health (NDVI)
-![Forest Park (Noblesville, IN): NDVI (Sept 2, 2026)](./images/Forest_Park_NDVI_20260902.png)
-
+<img src="./images/Forest_Park_NDVI_20260902.png" alt="Forest Park (Noblesville, IN): NDVI (Sept 2, 2026)" height="1200">
 
 ---
 
@@ -40,5 +39,5 @@ This repository contains an automated remote sensing and raster processing workf
      * `tl_2025_18_arealm.cpg` 
 3. **Run the Pipeline in Spyder:** Set the repository root as your Spyder working directory, open `environmental_vegetation_monitoring_pipeline.py`, and execute:
    ```python
-   runfile('environmental_vegetation_monitoring_pipeline.py')
+   runfile('environmental-vegetation-monitoring-pipeline.py')
    ```
