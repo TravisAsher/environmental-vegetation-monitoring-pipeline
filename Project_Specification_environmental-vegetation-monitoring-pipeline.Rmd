@@ -1,0 +1,59 @@
+---
+title: "Project Specification: Environmental Vegetation Monitoring Pipeline"
+author: "Travis Asher"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    theme: cosmo
+---
+
+<!-- <style type="text/css"> -->
+<!-- .main-container { max-width: 100% !important; margin-left: 0 !important; } -->
+<!-- </style> -->
+
+
+### The Data
+
+**Satellite Imagery (Raster Inputs):**
+```
+# USGS Landsat 9 Collection 2 Tier 1 Level-2 Science Product
+scene_id = "LC09_L2SP_021032_20260902_20260903_02_T1"
+acquisition_date = "2026-09-02"  # WRS-2 Path 021, Row 032 (Central Indiana)
+spatial_resolution = "30m x 30m"
+target_crs = "EPSG:32616"        # WGS 84 / UTM Zone 16N
+
+spectral_bands = {
+    "SR_B4.TIF": "Surface Reflectance Band 4 (Red, 0.64 - 0.67 um)",
+    "SR_B5.TIF": "Surface Reflectance Band 5 (Near-Infrared, 0.85 - 0.88 um)"
+}
+```
+<br>
+**Administrative Boundaries (Vector Input):**
+```
+# U.S. Census Bureau TIGER/Line Area Landmark Shapefile
+shapefile_source = "tl_2025_18_arealm.shp"  # Indiana State Landmarks (EPSG:4269)
+mtfcc_filter = "K2180"                      # Parks, Forests, and Reserves
+target_reserve = "Forest Park"              # Noblesville, IN
+```
+
+***
+
+### Environmental Vegetation Monitoring: Raster Data & Remote Sensing Basics (Python)
+
+#### Single-Scene Spectral Processing & Map Algebra Pipeline
+
+**Scenario:** An environmental consulting client wants to monitor late-summer vegetation health over a municipal nature reserve using free satellite imagery, without relying on manual desktop GIS workflows. They require a hands-free Python script that aligns vector boundaries with multi-band satellite imagery, computes vegetation indices, and exports a georeferenced product.
+
+*   **Objective:** Write a standalone Python script that automates coordinate alignment, spatial masking, Normalized Difference Vegetation Index (NDVI) calculation, and georeferenced GeoTIFF export.
+*   **The Tasks:**
+
+    1. Inspect the vector landmark dataset using `geopandas`, isolate named park boundaries (`MTFCC` code `K2180`), and verify spatial overlap with the target Landsat scene.
+    2. Open the Red (`SR_B4`) and Near-Infrared (`SR_B5`) GeoTIFF bands using `rasterio`, extract the raster Coordinate Reference System (CRS), and reproject the target park polygon to match the imagery (`EPSG:32616`).
+    3. Read the full raster bands into memory as `numpy` arrays and safely close initial disk file handles.
+    4. Programmatically clip and crop both raster bands to the exact polygon boundary of the target nature reserve using `rasterio.mask`, capturing both the cropped arrays and updated `Affine` spatial transforms.
+    5. Cast the clipped arrays from `uint16` to `float32` to prevent integer underflow, and compute pixel-wise NDVI using `np.divide` with safe `NaN` handling for zero-denominator background pixels: `(NIR - Red) / (NIR + Red)`.
+    6. Export the resulting single-band NDVI array as a georeferenced GeoTIFF (`float32`) with updated dimensions, `nodata` handling, and `Affine` transform metadata, alongside a high-resolution verification map.
+
+***
+
+**Technical Capabilities:** Multi-band raster I/O, coordinate reference system (CRS) transformations, geometric raster masking, vectorized map algebra in NumPy, georeferenced GeoTIFF export.
