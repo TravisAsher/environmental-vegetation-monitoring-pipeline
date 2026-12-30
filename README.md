@@ -24,9 +24,9 @@ This repository contains an automated remote sensing and raster processing workf
 * **`outputs/Forest_Park_NDVI_20260902.png`**: High-resolution (300 DPI) verification map overlaying the reprojected Forest Park vector boundary on the clipped NDVI raster.
   * [View Verification Map (`.png`)](./outputs/Forest_Park_NDVI_20260902.png)
 
-## Setup & Reproduction
+## Setup and Reproduction
 
-1. **Environment & Dependencies:** Ensure the required Python geospatial libraries (`geopandas`, `rasterio`, `numpy`, and `matplotlib`) are installed in your active Conda / Spyder environment.
+1. **Environment and Dependencies:** Ensure the required Python geospatial libraries (`geopandas`, `rasterio`, `numpy`, and `matplotlib`) are installed in your active Conda / Spyder environment.
 2. **Acquire Public Benchmark Data:** Because raw Landsat scenes exceed GitHub file size limits, download the two required public datasets into the repository root:
    * **USGS Landsat 9 Level-2 Surface Reflectance (Path 021, Row 032, Sept 2, 2026):** 
      * Red Band: `LC09_L2SP_021032_20260902_20260903_02_T1_SR_B4.TIF`
